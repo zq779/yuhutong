@@ -118,8 +118,8 @@
               <label>时间<input id="recordTime" type="time" /></label>
               <label>是否直接归档
                 <select id="confirmAfterAi">
-                  <option value="true">直接归入正式记录</option>
-                  <option value="false">先保存为待确认</option>
+                  <option value="true">直接归档</option>
+                  <option value="false">待确认</option>
                 </select>
               </label>
             </div>
@@ -375,14 +375,13 @@
             <option value="一级护理">一级护理</option>
             <option value="二级护理">二级护理</option>
             <option value="三级护理">三级护理</option>
-            <option value="试用观察">试用观察</option>
           </select>
         </label>
         <label>基础疾病<input id="residentDiseasesInput" placeholder="多个用顿号或逗号分隔，如：高血压、糖尿病" /></label>
       </div>
       <label>过敏史<input id="residentAllergyInput" placeholder="没有可留空，多个用顿号或逗号分隔" /></label>
-      <label>护理备注<textarea id="residentNoteInput" placeholder="例如：试用阶段脱敏信息，重点关注血压和饮食情况。"></textarea></label>
-      <div class="notice-line">建议试用阶段使用脱敏编号或称呼，不录入身份证号、完整手机号、家庭住址等非必要信息。</div>
+      <label>护理备注<textarea id="residentNoteInput" placeholder="例如：重点关注血压和饮食情况。"></textarea></label>
+      <div class="notice-line">不要录入身份证号、完整手机号、家庭住址等非必要信息。</div>
       <div class="button-row modal-actions">
         <button id="saveResidentBtn" class="btn btn-primary btn-lg">保存信息</button>
         <button id="resetResidentFormBtn" class="btn btn-light">清空</button>
