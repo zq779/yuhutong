@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>语护通平台</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="page-bg"></div>
+  <div class="app-shell">
+    <section id="loginView" class="login-screen">
+      <div class="login-panel">
+        <div class="login-brand">
+          <div class="brand-mark">护</div>
+          <div>
+            <h1>语护通</h1>
+            <p>养老院护理记录、班次交接与家属监测系统</p>
+          </div>
+        </div>
+        <div class="login-copy">
+          <h2>登录系统</h2>
+          <p>演示账号：nurse / 123456，admin / 123456，family_zhang / 123456</p>
+        </div>
+        <div class="form-grid two">
+          <label>用户名<input id="username" value="nurse" /></label>
+          <label>密码<input id="password" type="password" value="123456" /></label>
+        </div>
+        <button id="loginBtn" class="btn btn-primary btn-lg">进入工作台</button>
+        <div id="loginError" class="form-error"></div>
+      </div>
+    </section>
+
+    <main id="nurseView" class="hidden">
+      <header class="topbar glass">
+        <div class="brand-box">
+          <div class="brand-mark small">护</div>
+          <div>
+            <div class="brand-title">语护通</div>
+            <div class="brand-subtitle">养老院护理记录、班次交接与家属监测系统</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="previewFamilyBtn" class="btn btn-light">家属端</button>
+          <div id="userBadge" class="user-badge"></div>
+          <button id="logoutBtn" class="btn btn-light">退出</button>
+        </div>
+      </header>
+
+      <section class="resident-switch glass">
+        <div class="section-head compact">
+          <div>
+            <h3>在住长者</h3>
+            <p>点击切换当前护理对象，可新增或修改老人基础信息</p>
+          </div>
+          <div class="button-row small-gap">
+            <button id="addResidentBtn" class="btn btn-primary">新增长者</button>
+            <button id="editResidentBtn" class="btn btn-light">修改当前</button>
+          </div>
+        </div>
+        <div id="residentChips" class="resident-chips"></div>
+      </section>
+
+      <section class="hero-card">
+        <div class="hero-left">
+          <div id="residentAvatar" class="avatar-lg">张</div>
+          <div>
+            <div class="hero-title-row">
+              <h1 id="residentName">张桂芳</h1>
+              <span id="residentMetaTag" class="status-dot">在院</span>
+            </div>
+            <p id="residentMeta" class="hero-meta">78岁 · 女 · 302室 · 一级护理</p>
+            <div id="residentDiseaseTags" class="tag-row"></div>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="quick-stat">
+            <span>今日记录</span>
+            <strong id="todayRecordCount">0</strong>
+          </div>
+          <div class="quick-stat">
+            <span>待处理事项</span>
+            <strong id="pendingCount">0</strong>
+          </div>
+          <div class="quick-stat">
+            <span>重点关注</span>
+            <strong id="focusLabel">平稳</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="voice-banner glass">
+        <div>
+          <div class="mic-icon">🎤</div>
+          <div class="voice-title">快速录入</div>
+          <div class="voice-desc">支持文本录入和语音上传</div>
+        </div>
+        <div class="voice-actions">
+          <button id="recordBtn" class="btn btn-outline">开始录音</button>
+          <button id="stopRecordBtn" class="btn btn-primary" disabled>停止并上传</button>
+        </div>
+      </section>
+      <div id="audioStatus" class="info-tip"></div>
+
+      <section class="dashboard-grid">
+        <div class="main-column">
+          <div class="card section-card">
+            <div class="section-head">
+              <div>
+                <h3>体征录入</h3>
+                <p>填写体征并补充观察记录</p>
+              </div>
+              <div class="section-count" id="recordTotalCount">0条记录</div>
+            </div>
+
+            <div class="form-grid three vitals-grid">
+              <label>日期<input id="recordDate" type="date" /></label>
+              <label>时间<input id="recordTime" type="time" /></label>
+              <label>是否直接归档
+                <select id="confirmAfterAi">
+                  <option value="true">直接归入正式记录</option>
+                  <option value="false">先保存为待确认</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="form-grid three vitals-grid">
+              <label>体温(℃)<input id="tempInput" placeholder="36.5" /></label>
+              <label>血压(mmHg)<input id="bpInput" placeholder="120/80" /></label>
+              <label>血氧(%)<input id="oxygenInput" placeholder="98" /></label>
+            </div>
+
+            <div class="form-grid two">
+              <label>心率(次/分)<input id="hrInput" placeholder="78" /></label>
+              <label>血糖(mmol/L)<input id="glucoseInput" placeholder="7.2" /></label>
+            </div>
+
+            <label class="full-width">观察记录
+              <textarea id="nursingText" placeholder="例如：今天老太太状态还行，精神比昨天好些。中午喝了半碗粥，说胃口一般，刚测血压138/86，体温正常，嘴巴有点干，小便比平时少。"></textarea>
+            </label>
+            <div class="button-row">
+              <button id="submitTextBtn" class="btn btn-primary btn-lg">保存记录</button>
+              <button id="clearFormBtn" class="btn btn-light">清空内容</button>
+            </div>
+          </div>
+
+          <div class="card section-card">
+            <div class="section-head">
+              <div>
+                <h3>护理记录</h3>
+                <p>按时间查看本日体征与观察情况</p>
+              </div>
+              <button id="refreshBtn" class="btn btn-light">刷新</button>
+            </div>
+            <div id="recordsTimeline" class="timeline-list"></div>
+          </div>
+
+          <div class="card section-card">
+            <div class="section-head">
+              <div>
+                <h3>今日汇总</h3>
+                <p>按护理记录整理当日照护重点</p>
+              </div>
+              <div class="section-count" id="analysisStamp">刚刚更新</div>
+            </div>
+            <div id="analysisPanels" class="analysis-grid"></div>
+          </div>
+        </div>
+
+        <div class="side-column">
+          <div class="card section-card">
+            <div class="section-head">
+              <div>
+                <h3>患者备忘录</h3>
+                <p>可补充待办事项</p>
+              </div>
+            </div>
+            <div class="memo-input-row">
+              <input id="memoDate" type="date" />
+              <input id="memoTime" type="time" />
+            </div>
+            <div class="memo-add-row">
+              <input id="memoText" placeholder="内容…" />
+              <button id="addMemoBtn" class="btn btn-circle">＋</button>
+            </div>
+            <div id="memoList" class="memo-list"></div>
+          </div>
+
+          <div class="card section-card">
+            <div class="section-head">
+              <div>
+                <h3>护理交接文档</h3>
+                <p>本班次重点情况与接班建议</p>
+              </div>
+              <span class="section-count">系统整理</span>
+            </div>
+            <div class="form-grid two compact-grid">
+              <label>班次名称<input id="shiftName" value="白班交接" /></label>
+              <label>统计范围
+                <select id="shiftRange">
+                  <option value="12">最近12小时</option>
+                  <option value="24">最近24小时</option>
+                </select>
+              </label>
+            </div>
+            <button id="generateShiftBtn" class="btn btn-primary btn-lg full-btn">生成交接文档</button>
+            <div id="shiftSummaryPreview" class="preview-box muted">生成后可在弹窗中查看、复制或下载。</div>
+          </div>
+
+          <div class="card section-card">
+            <div class="section-head">
+              <div>
+                <h3>今日工作清单</h3>
+                <p>结合记录与备忘系统整理</p>
+              </div>
+            </div>
+            <button id="buildTaskBtn" class="btn btn-secondary btn-lg full-btn">生成今日工作清单</button>
+            <div id="taskList" class="task-list"></div>
+          </div>
+
+          <div class="card section-card">
+            <div class="section-head">
+              <div>
+                <h3>家属同步内容</h3>
+                <p>确认后可同步到家属端</p>
+              </div>
+            </div>
+            <div class="button-row small-gap">
+              <button id="generateFamilyBtn" class="btn btn-light">生成家属日报</button>
+              <label class="inline-check"><input id="visibleToFamily" type="checkbox" checked /> 生成后直接可见</label>
+            </div>
+            <div id="familyPreview" class="family-preview"></div>
+          </div>
+          <div class="card section-card">
+            <div class="section-head">
+              <div>
+                <h3>使用概况</h3>
+                <p>汇总情况</p>
+              </div>
+            </div>
+            <div id="trialStats" class="trial-stats"></div>
+            <button id="exportTrialBtn" class="btn btn-light full-btn">导出报告</button>
+          </div>
+
+          <div class="card section-card">
+            <div class="section-head">
+              <div>
+                <h3>安全与隐私</h3>
+                <p>试用期间的数据保护与访问控制</p>
+              </div>
+            </div>
+            <div id="securityPanel" class="security-panel"></div>
+            <div class="button-row small-gap">
+              <button id="viewSecurityBtn" class="btn btn-light">查看保护说明</button>
+              <button id="clearTrialBtn" class="btn btn-light danger-text">清理试用数据</button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <main id="familyView" class="hidden family-mode">
+      <section class="family-header">
+        <div class="family-top-row">
+          <div class="family-brand">
+            <div class="family-logo">💝</div>
+            <div>
+              <h1>家属端</h1>
+              <p>查看已确认的日常照护信息</p>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <button id="backToNurseBtn" class="btn btn-light hidden">返回医护端</button>
+            <button id="familyLogoutBtn" class="btn btn-light">退出</button>
+          </div>
+        </div>
+
+        <div class="family-profile-card">
+          <div class="family-avatar" id="familyAvatar">张</div>
+          <div class="family-profile-main">
+            <h2 id="familyResidentName">张桂芳</h2>
+            <p id="familyResidentMeta">78岁 · 302室</p>
+            <div id="familyProfileTags" class="tag-row light"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="family-body">
+        <div class="family-panel summary-card">
+          <div class="section-head">
+            <div>
+              <h3>今日精神状态</h3>
+              <p>来自当天护理记录</p>
+            </div>
+          </div>
+          <div class="summary-body">
+            <div class="emoji-box">😊</div>
+            <div>
+              <div id="familyMoodTitle" class="summary-title">精神不错</div>
+              <p id="familyMoodText">今日整体状态平稳，护理配合度较好。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="family-panel">
+          <div class="section-head">
+            <div>
+              <h3>最新体征</h3>
+              <p>以最近一次测量为准</p>
+            </div>
+          </div>
+          <div id="familyVitals" class="family-vitals"></div>
+        </div>
+
+        <div class="family-panel">
+          <div class="section-head">
+            <div>
+              <h3>今日情况</h3>
+              <p>护理人员确认后的当日简报</p>
+            </div>
+          </div>
+          <div id="familyReportText" class="family-report-text"></div>
+        </div>
+      </section>
+
+      <nav class="family-nav" id="familyNav">
+        <button type="button" class="active" data-tab="home">首页</button>
+        <button type="button" data-tab="trend">趋势</button>
+        <button type="button" data-tab="message">留言</button>
+        <button type="button" data-tab="profile">我的</button>
+      </nav>
+    </main>
+  </div>
+
+  <div id="reportModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card large">
+      <div class="modal-head">
+        <h3 id="modalTitle">护理交接文档</h3>
+        <div class="button-row small-gap">
+          <button id="copyReportBtn" class="btn btn-light">复制</button>
+          <button id="downloadReportBtn" class="btn btn-primary">下载</button>
+          <button id="closeModalBtn" class="btn btn-light">关闭</button>
+        </div>
+      </div>
+      <div id="modalContent" class="modal-content prose"></div>
+    </div>
+  </div>
+
+
+  <div id="residentModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card resident-form-card">
+      <div class="modal-head">
+        <h3 id="residentModalTitle">新增长者信息</h3>
+        <button id="closeResidentModalBtn" class="btn btn-light">关闭</button>
+      </div>
+      <div class="form-grid two">
+        <label>姓名或脱敏编号<input id="residentNameInput" placeholder="例如：老人A / 张阿姨" /></label>
+        <label>年龄<input id="residentAgeInput" type="number" placeholder="78" /></label>
+      </div>
+      <div class="form-grid two">
+        <label>性别
+          <select id="residentGenderInput">
+            <option value="女">女</option>
+            <option value="男">男</option>
+          </select>
+        </label>
+        <label>床位/房间<input id="residentRoomInput" placeholder="302床" /></label>
+      </div>
+      <div class="form-grid two">
+        <label>护理等级
+          <select id="residentCareInput">
+            <option value="一级护理">一级护理</option>
+            <option value="二级护理">二级护理</option>
+            <option value="三级护理">三级护理</option>
+            <option value="试用观察">试用观察</option>
+          </select>
+        </label>
+        <label>基础疾病<input id="residentDiseasesInput" placeholder="多个用顿号或逗号分隔，如：高血压、糖尿病" /></label>
+      </div>
+      <label>过敏史<input id="residentAllergyInput" placeholder="没有可留空，多个用顿号或逗号分隔" /></label>
+      <label>护理备注<textarea id="residentNoteInput" placeholder="例如：试用阶段脱敏信息，重点关注血压和饮食情况。"></textarea></label>
+      <div class="notice-line">建议试用阶段使用脱敏编号或称呼，不录入身份证号、完整手机号、家庭住址等非必要信息。</div>
+      <div class="button-row modal-actions">
+        <button id="saveResidentBtn" class="btn btn-primary btn-lg">保存信息</button>
+        <button id="resetResidentFormBtn" class="btn btn-light">清空</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

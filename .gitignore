@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# virtual env
+.venv/
+venv/
+backend/.venv/
+
+# env files
+.env
+backend/.env
+
+# database
+*.db
+*.db-wal
+*.db-shm
+backend/yuhutong.db
+backend/yuhutong.db-wal
+backend/yuhutong.db-shm
+
+# uploads
+backend/app/uploads/*
+!backend/app/uploads/.gitkeep
+
+# system/editor
+.DS_Store
+.vscode/
+.idea/

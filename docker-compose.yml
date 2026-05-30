@@ -1,0 +1,45 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: yuhutong-postgres
+    environment:
+      POSTGRES_DB: yuhutong
+      POSTGRES_USER: yuhutong
+      POSTGRES_PASSWORD: yuhutong_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U yuhutong -d yuhutong"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: yuhutong-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      AI_PROVIDER: qwen
+      QWEN_API_KEY: ${QWEN_API_KEY:-}
+      DASHSCOPE_API_KEY: ${DASHSCOPE_API_KEY:-}
+      QWEN_BASE_URL: ${QWEN_BASE_URL:-https://dashscope.aliyuncs.com/compatible-mode/v1}
+      QWEN_TEXT_MODEL: ${QWEN_TEXT_MODEL:-qwen-plus}
+      DASHSCOPE_ASR_MODEL: ${DASHSCOPE_ASR_MODEL:-paraformer-realtime-v2}
+      DATABASE_URL: postgresql+psycopg://yuhutong:yuhutong_password@postgres:5432/yuhutong
+      SECRET_KEY: ${SECRET_KEY:-change-this-secret-in-production}
+      ACCESS_TOKEN_EXPIRE_MINUTES: 720
+      UPLOAD_DIR: ./app/uploads
+      AUTO_SEED: "true"
+      CORS_ORIGINS: "*"
+    ports:
+      - "8000:8000"
+    volumes:
+      - uploads_data:/app/app/uploads
+
+volumes:
+  postgres_data:
+  uploads_data:
