@@ -8,6 +8,7 @@ from fastapi.staticfiles import StaticFiles
 
 from app.api import abnormal, auth, dashboard, records, reports, residents, security_center
 from app.core.config import settings
+from app.core.config_check import check_environment
 from app.core.security_headers import SecurityHeadersMiddleware
 from app.db.session import Base, SessionLocal, engine
 from app.services.seed import seed_demo_data
@@ -40,6 +41,8 @@ app.mount("/static", StaticFiles(directory=static_dir), name="static")
 @app.on_event("startup")
 def on_startup():
     Base.metadata.create_all(bind=engine)
+    check_environment()
+
     if settings.auto_seed:
         db = SessionLocal()
         try:
