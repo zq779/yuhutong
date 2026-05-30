@@ -61,7 +61,7 @@ POST /api/records/audio
 }
 ```
 
-说明：`confirm_after_ai`为历史字段名，表示保存后是否直接归档。前端显示为“是否直接归档”。
+说明：`confirm_after_ai`为历史字段名，表示保存后是否直接归档。
 
 ## 4. 重点关注事项
 
